@@ -91,3 +91,27 @@ server.rmi.ssl.disable=true      # 将false改成true，去掉前面#号
 <img width="697" alt="image" src="https://user-images.githubusercontent.com/19198365/168998793-3f1f2ddd-2739-46ef-9f51-8641af9e2f81.png">
 
 
+# 启动服务辅助脚本
+```shell
+echo "启动jmeter_server服务, if存在则重启"
+
+ip="192.168.109.200"
+check_process="jmeter-server"
+
+for process in $check_process
+do
+    processNum=`ps -ef | grep "$process" | grep -v 'grep' | wc -l`
+    processid=`ps -ef | egrep -v grep | egrep "$process" | awk '{print $2}'`
+    if [ "$processNum" = "0" ];then
+        jmeter-server -Djava.rmi.server.hostname=$ip
+    else
+        for i in $processid
+        do
+            kill -9 $i
+        done
+        jmeter-server -Djava.rmi.server.hostname=$ip
+    fi
+done
+
+exit 0
+```
