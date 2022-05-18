@@ -115,3 +115,30 @@ done
 
 exit 0
 ```
+
+
+# 启动jmeter
+1. 先分别启动slave（所有压测机）上的服务，命令如下（多网卡需要指定ip）
+```shell
+nohup jmeter-server -Djava.rmi.server.hostname=172.168.xxx.2 &  #压测机IP
+```
+
+2. 启动master，执行以下命令启动jmeter
+```
+jmeter -r -n -t ***.jmx -l test.jtl
+参数说明：
+-n 非 GUI 模式 -> 在非 GUI 模式下运行 JMeter
+-t 测试文件 -> 要运行的 JMeter 测试脚本文件
+-l 日志文件 -> 记录结果的文件
+-r 代表全部agent启动并参与测试
+```
+
+3. 如果要启动指定发压机，执行以下命令
+```
+jmeter -n -t ***.jmx -l test.jtl -R xxxx.168.xx,xxxx.168.xx,xxxx.168.xx
+参数说明：
+-n 非 GUI 模式 -> 在非 GUI 模式下运行 JMeter
+-t 测试文件 -> 要运行的 JMeter 测试脚本文件
+-l 日志文件 -> 记录结果的文件
+-R 指定的agent启动并参与测试
+```
