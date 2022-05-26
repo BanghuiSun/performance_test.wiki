@@ -14,9 +14,10 @@ jmeter.bat or jmeter 修改配置
 
 # 2. jmeter阶梯式加压
 
-## Stepping Thread Group
+**插件：Stepping Thread Group**
+
 在做性能测试的时候，在某些场景下需要逐渐加压，这里就和大家分享下[jmeter](https://so.csdn.net/so/search?q=jmeter&spm=1001.2101.3001.7020)逐渐加压的方法！
-![image](https://user-images.githubusercontent.com/19198365/170524534-6ce22fca-ffe9-4518-926c-6d1e39bbca45.png)
+![image](https://user-images.githubusercontent.com/19198365/170524932-bd4b0edb-d26e-4bfa-8a46-6ffe836bf22b.png)
 
 ```
 this group will start：表示总共要启动的线程数；若设置为 40，表示总共会加载到 40 个线程
