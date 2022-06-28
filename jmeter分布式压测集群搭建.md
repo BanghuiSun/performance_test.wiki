@@ -1,5 +1,6 @@
 # 安装JDK+Jmeter
 **1. 下载JDK `https://www.jdkdownload.com/`, master/slave节点版本需统一. 环境变量设置OK.**
+http://49.232.143.54/files/tools/linux/
 
 **2. 配置环境变量，修改配置文件`vi /etc/profile`，文本最后加上以下内容**
 ```shell
