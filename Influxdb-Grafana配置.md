@@ -16,6 +16,15 @@ services:
       - /etc/localtime:/etc/localtime
     ports:
       - 8086:8086
+    environment:
+      - INFLUXDB_ADMIN_ENABLED=true 
+      - INFLUXDB_ADMIN_USER=${INFLUXDB_ADMIN_USER:-root}
+      - INFLUXDB_ADMIN_PASSWORD=${INFLUXDB_ADMIN_PASSWORD:-root}
+      - INFLUXDB_DB=jmeter
+      - INFLUXDB_HTTP_LOG_ENABLED=false
+      - INFLUXDB_REPORTING_DISABLED=true
+      - INFLUXDB_USER=${INFLUXDB_USER:-test}
+      - INFLUXDB_USER_PASSWORD=${INFLUXDB_USER_PASSWORD:-test}
     restart:
       always
 
