@@ -142,4 +142,7 @@ jmeter -n -t ***.jmx -l test.jtl -R xxxx.168.xx,xxxx.168.xx,xxxx.168.xx
 -t 测试文件 -> 要运行的 JMeter 测试脚本文件
 -l 日志文件 -> 记录结果的文件
 -R 指定的agent启动并参与测试
+
+jmeter -Jthread=20 -Jduration=20 -Jcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx 
+
 ```
