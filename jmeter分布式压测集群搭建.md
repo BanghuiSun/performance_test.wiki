@@ -96,7 +96,8 @@ server.rmi.ssl.disable=true      # 将false改成true，去掉前面#号
 ```shell
 echo "启动jmeter_server服务, if存在则重启"
 
-ip="192.168.109.200"
+net_card="eth0"
+ip=`ip addr show $net_card | grep -oP 'inet \K[\d.]+'`
 check_process="jmeter-server"
 
 for process in $check_process
