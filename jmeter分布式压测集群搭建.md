@@ -104,19 +104,23 @@ do
     processNum=`ps -ef | grep "$process" | grep -v 'grep' | wc -l`
     processid=`ps -ef | egrep -v grep | egrep "$process" | awk '{print $2}'`
     if [ "$processNum" = "0" ];then
-        jmeter-server -Djava.rmi.server.hostname=$ip
+        ${JMETER_HOME}/bin/jmeter-server -Djava.rmi.server.hostname=$ip
     else
         for i in $processid
         do
             kill -9 $i
         done
-        jmeter-server -Djava.rmi.server.hostname=$ip
+        ${JMETER_HOME}/bin/jmeter-server -Djava.rmi.server.hostname=$ip
     fi
 done
 
 exit 0
 ```
 
+# run
+```
+nohup /opt/jmeter_server.sh > /opt/run_jmeter_server.log 2>&1 &
+```
 
 # 启动jmeter
 1. 先分别启动slave（所有压测机）上的服务，命令如下（多网卡需要指定ip）
