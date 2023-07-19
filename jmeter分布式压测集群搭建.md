@@ -1,16 +1,16 @@
-# 安装JDK+Jmeter
+# 1. 安装JDK+Jmeter
 **1. 下载JDK `https://www.jdkdownload.com/`, master/slave节点版本需统一. 环境变量设置OK.**
 http://49.232.143.54/files/tools/linux/
 
 **2. 配置环境变量，修改配置文件`vi /etc/profile`，文本最后加上以下内容**
 ```shell
-# jdk
+# 2. jdk
 JAVA_HOME=/usr/local/java/jdk1.8.0_181
 CLASSPATH=$JAVA_HOME/lib/
 PATH=$PATH:$JAVA_HOME/bin
 export PATH JAVA_HOME CLASSPATH
 
-# jmeter
+# 3. jmeter
 export JMETER_HOME=/usr/local/apache-jmeter-5.4.1
 export CLASSPATH=$JMETER_HOME/lib/ext/ApacheJMeter_core.jar:$JMETER_HOME/lib/jorphan.jar:$CLASSPATH
 export PATH=$JMETER_HOME/bin:$PATH
@@ -92,7 +92,7 @@ server.rmi.ssl.disable=true      # 将false改成true，去掉前面#号
 <img width="697" alt="image" src="https://user-images.githubusercontent.com/19198365/168998793-3f1f2ddd-2739-46ef-9f51-8641af9e2f81.png">
 
 
-# 启动服务辅助脚本
+# 4. 启动服务辅助脚本
 ```shell
 echo "启动jmeter_server服务, if存在则重启"
 
@@ -123,7 +123,7 @@ exit 0
 nohup /opt/jmeter_server.sh > /opt/run_jmeter_server.log 2>&1 &
 ```
 
-# 启动jmeter
+# 5. 启动jmeter
 1. 先分别启动slave（所有压测机）上的服务，命令如下（多网卡需要指定ip）
 ```shell
 nohup jmeter-server -Djava.rmi.server.hostname=172.168.xxx.2 &  #压测机IP
