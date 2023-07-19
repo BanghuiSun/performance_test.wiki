@@ -1,6 +1,6 @@
 # 1. 安装JDK+Jmeter
 **1. 下载JDK `https://www.jdkdownload.com/`, master/slave节点版本需统一. 环境变量设置OK.**
-http://49.232.143.54/files/tools/linux/
+http://banghui.icu:4000/files/jdk-8u381-linux-x64.tar.gz
 
 **2. 配置环境变量，修改配置文件`vi /etc/profile`，文本最后加上以下内容**
 ```shell
@@ -149,5 +149,33 @@ jmeter -n -t ***.jmx -l test.jtl -R xxxx.168.xx,xxxx.168.xx,xxxx.168.xx
 -R 指定的agent启动并参与测试
 
 jmeter -Jthread=20 -Jduration=20 -Jcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx 
+
+# 5. 批量分发的shell脚本
+```shell
+#!/bin/bash
+yum -y install java-1.8.0-openjdk*
+
+cat << EOF >> /etc/profile 
+JAVA_HOME=/usr/local/java/jdk1.8.0_181
+CLASSPATH=$JAVA_HOME/lib/
+PATH=$PATH:$JAVA_HOME/bin
+export PATH JAVA_HOME CLASSPATH
+
+# jmeter
+export JMETER_HOME=/usr/local/apache-jmeter-5.4.1
+export CLASSPATH=$JMETER_HOME/lib/ext/ApacheJMeter_core.jar:$JMETER_HOME/lib/jorphan.jar:$CLASSPATH
+export PATH=$JMETER_HOME/bin:$PATH
+EOF
+
+source /etc/profile
+
+cat << EOF >> /etc/security/limits.conf
+*  soft  nofile   102400
+*  hard  nofile   102400
+*  soft  nproc    65535
+*  hard  nproc    65535
+EOF
+
+```
 
 ```
