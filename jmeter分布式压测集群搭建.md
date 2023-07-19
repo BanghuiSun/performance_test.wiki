@@ -21,6 +21,15 @@ export PATH=$JMETER_HOME/bin:$PATH
 ```vi /usr/local/apache-jmeter-5.4.1/bin/jmeter```
 <img width="729" alt="image" src="https://user-images.githubusercontent.com/19198365/168996947-5c8e2dee-b6fd-437e-8616-a42c3797337e.png">
 
+_注:启动jmeter的窗口显示1G仅是提示用，无实际意义，因为实际运行时，jmeter.log日志输出的是8G内存_
+```
+2021-09-05 18:22:05,460 INFO o.a.j.JMeter: Max memory =8589934592
+2021-09-05 18:22:05,460 INFO o.a.j.JMeter: Available Processors =8
+```
+
+***
+
+
 * 优化linux内存参数，修改limits.conf文件`vi /etc/security/limits.conf`：
 ```shell
 *  soft  nofile   102400
