@@ -1,4 +1,4 @@
-# 随机生成中文名
+# 1. 随机生成中文名
 ```groovy
 import java.util.Random
 
