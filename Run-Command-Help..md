@@ -1,6 +1,6 @@
 # jmeter通过命令行动态设置线程数
 ```shell
-jmeter -Jthread=20 -Jduration=20 -Jcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx -r -l demo.jtl
+jmeter -Jthread=20 -Jduration=20 -Jcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx -l demo.jtl
 exp help:
 -Jthread 并发数
 -Jduration 持续压测时间
