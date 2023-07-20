@@ -158,6 +158,15 @@ jmeter -n -t ***.jmx -l test.jtl -R xxxx.168.xx,xxxx.168.xx,xxxx.168.xx
 -R 指定的agent启动并参与测试
 
 jmeter -Jthread=20 -Jduration=20 -Jcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx 
+jmeter -Gthread=20 -Gduration=20 -Gcount=-1 -Dprotocol=https -Durl=device.didi365.com -Dport=443 -n -t demo.jmx -r 
+
+exp help:
+-Jthread 并发数
+-Jduration 持续压测时间
+-Jcount -1时，代表永远
+-Dprotocol 协议
+-Durl 域名
+-Dport 端口
 ```
 
 # 5. 批量分发的shell脚本
