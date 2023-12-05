@@ -1,3 +1,40 @@
+
+# Beanshell 调用Java加解密代码
+ 1. 确保你的Java代码已经被编译并打包成一个JAR文件，然后将这个JAR文件放到JMeter的/lib目录下。编译步骤如下：
+ > `javac GenParamsSign.java` 
+
+ > `jar cvf GenParamsSign.jar GenParamsSign.class`
+
+ 2. 在JMeter中，打开Options -> Classpath，然后添加你的JAR文件。
+<img width="1151" alt="image" src="https://github.com/BanghuiSun/performance_test/assets/19198365/b15fe63c-c02c-45c5-a075-b6b453a2a94f">
+
+ 3. 重启JMeter，使用。
+```java
+import org.apache.jmeter.config.Arguments;
+import java.util.*;
+import com.google.gson.Gson;
+
+//获取请求方法返回值为大写GET
+String method = sampler.getMethod();
+Arguments args = sampler.getArguments();
+//获取请求参数
+int n = args.getArgumentCount();
+//参数存入map中
+Map params = new HashMap();
+
+for(int x=0;x<n;x++){
+   params.put(args.getArgument(x).getName(),args.getArgument(x).getValue());
+}
+
+String sign = GenParamsSign.getSign(params, "POST"); // 实例化新的GenParamsSign并调用getSign方法
+vars.put("datasign",sign);//把生成的datasign提供给beanshell外部组件引用
+
+//log.info("==========================Debug=================================");
+//log.info("签名结果:" + sign);
+//log.info("==========================Debug=================================");
+
+```
+
 # Beanshell 请求,并提取json
 ```java
 import java.net.URI;
